@@ -190,3 +190,26 @@
     *   `host`: блок для описания конкретного хоста, которому нужно выдать статический IP.
     *   `hardware ethernet`: используется внутри блока `host` для указания MAC-адреса клиента.
     *   `fixed-address`: используется внутри блока `host` для указания IP-адреса, который должен быть назначен этому клиенту.
+  
+## Part 7. NAT
+
+*   Содержимое файла `/etc/apache2/ports.conf` после изменения:
+    ![Apache ports.conf](screens/part7_1.png)
+
+*   Запуск веб-сервера Apache:
+    ![Запуск Apache](screens/part7_2.png)
+
+*   Проверка блокировки `ping` после установки политики `FORWARD DROP`:
+    ![Неудачный ping](screens/part7_3.png)
+
+*   Проверка `ping` после добавления правила для ICMP:
+    ![Удачный ping](screens/part7_4.png)
+
+*   Итоговое содержимое файла `/etc/firewall.sh` на `r2` с правилами SNAT и DNAT:
+    ![Итоговый firewall.sh](screens/part7_5.png)
+
+*   Проверка SNAT: успешное `telnet`-соединение с `ws22` на `r1`:
+    ![Тест SNAT](screens/part7_6.png)
+
+*   Проверка DNAT: успешное `telnet`-соединение с `r1` на `ws22` через порт `8080` роутера `r2`:
+    ![Тест DNAT](screens/part7_7.png)
